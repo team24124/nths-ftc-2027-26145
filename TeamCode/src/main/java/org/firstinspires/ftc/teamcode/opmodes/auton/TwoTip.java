@@ -9,12 +9,18 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.hardware.Robot;
+import org.firstinspires.ftc.teamcode.hardware.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.ivyCommands.CloseFlowerIntaker;
+import org.firstinspires.ftc.teamcode.ivyCommands.OpenFlowerIntaker;
+import org.firstinspires.ftc.teamcode.ivyCommands.RunIntake;
+import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "2 tip", group = "Autonomous")
@@ -59,19 +65,43 @@ public class TwoTip extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+
+                ShooterRoutine.create(robot),
                 follow(follower, backup()),
                 follow(follower, rotate()),
                 follow(follower, gotoflower1()),
-                follow(follower, collectflower1()),
-                follow(follower, backoutofflower1()),
+
+                OpenFlowerIntaker.create(robot.flowerIntaker),
+                parallel(
+                        RunIntake.create(robot.intake),
+                        sequential(
+                                follow(follower, collectflower1()),
+                                follow(follower, backoutofflower1())
+                        )
+                ),
+                CloseFlowerIntaker.create(robot.flowerIntaker),
+
+
                 follow(follower, rotate_2()),
                 follow(follower, gotoshootingpointa()),
                 follow(follower, rotate_3()),
                 follow(follower, gotoshootingpointb()),
+                ShooterRoutine.create(robot),
+
                 follow(follower, gotoflower2()),
-                follow(follower, collectflower2()),
-                follow(follower, backoutofflower2()),
+                OpenFlowerIntaker.create(robot.flowerIntaker),
+                parallel(
+                        RunIntake.create(robot.intake),
+                        sequential(
+                                follow(follower, collectflower2()),
+                                follow(follower, backoutofflower2())
+                        )
+                ),
+                CloseFlowerIntaker.create(robot.flowerIntaker),
+
                 follow(follower, gotoshootingpoint()),
+                ShooterRoutine.create(robot),
+
                 follow(follower, backup_2()),
                 follow(follower, rotate_4()),
                 follow(follower, park())

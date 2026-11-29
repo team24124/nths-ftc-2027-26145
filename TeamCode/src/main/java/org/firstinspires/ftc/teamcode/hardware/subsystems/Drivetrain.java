@@ -48,7 +48,7 @@ public class Drivetrain implements SubsystemBase, TelemetryObservable {
 
     @Override
     public String getName() {
-        return "backupDrivetrain";
+        return "Drivetrain";
     }
 
     @Override
