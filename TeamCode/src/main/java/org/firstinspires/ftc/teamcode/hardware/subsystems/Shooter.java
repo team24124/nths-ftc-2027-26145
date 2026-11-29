@@ -47,7 +47,7 @@ public class Shooter implements SubsystemBase, TelemetryObservable {
 
         this.shooterMotor.setPower(power);
         this.shooterMotor2.setPower(power);
-        this.isReady = this.shooterMotor.getVelocity() < speed;
+        isReady = Math.abs(shooterMotor.getVelocity() - speed) <= 20;
     }
 
     public void reverse(boolean reverse) {
