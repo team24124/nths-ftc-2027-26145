@@ -17,6 +17,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.hardware.Robot;
+import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "Shoot Park", group = "Autonomous")
@@ -38,6 +39,7 @@ public class ShootPark extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                ShooterRoutine.create(robot),
                 follow(follower, backup()),
                 follow(follower, rotate()),
                 follow(follower, park())

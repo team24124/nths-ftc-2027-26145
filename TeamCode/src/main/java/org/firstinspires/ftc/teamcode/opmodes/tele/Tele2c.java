@@ -44,6 +44,8 @@ public class Tele2c extends OpMode {
 
         robot.intake.toggleGate(g2.isDown(GamepadKeys.Button.A));
 
+        robot.flowerIntaker.toggleFlowerIntaker(g2.isDown(GamepadKeys.Button.B));
+
         double y = g1.getLeftY();
         double x = g1.getLeftX() * 1.1;
         double rx = g1.getRightX();
