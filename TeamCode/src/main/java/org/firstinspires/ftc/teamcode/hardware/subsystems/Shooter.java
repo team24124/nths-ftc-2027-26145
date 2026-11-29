@@ -35,6 +35,10 @@ public class Shooter implements SubsystemBase, TelemetryObservable {
         pid.setPV(p, v);
     }
 
+    public boolean readyCheak(){
+        return isReady;
+    }
+
     public void run(boolean thing){
         pid.setPV(p, v);
         double power;
@@ -48,6 +52,24 @@ public class Shooter implements SubsystemBase, TelemetryObservable {
         this.shooterMotor.setPower(power);
         this.shooterMotor2.setPower(power);
         this.isReady = this.shooterMotor.getVelocity() < speed;
+    }
+
+    public void ivyRun(boolean thing){
+        pid.setPV(p, v);
+        double power = 0;
+        if(thing){
+            power = pid.calculate(this.shooterMotor.getVelocity(), this.speed, this.vs.getVoltage());
+            if (reverse) {power *= -1;}
+        }
+
+        this.shooterMotor.setPower(power);
+        this.shooterMotor2.setPower(power);
+        this.isReady = this.shooterMotor.getVelocity() < speed;
+    }
+
+    public void ivyStop() {
+        this.shooterMotor.setPower(0);
+        this.shooterMotor2.setPower(0);
     }
 
     public void reverse(boolean reverse) {
