@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.FlowerIntaker;
+import org.firstinspires.ftc.teamcode.hardware.subsystems.Gate;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.Drivetrain;
@@ -14,18 +15,21 @@ public class Robot {
     public final Shooter shooter;
     public final Drivetrain drivetrain;
     public final FlowerIntaker flowerIntaker;
+    public final Gate gate;
     public final TelemetryControl tC;
     public Robot(HardwareMap hm, Telemetry t) {
         intake = new Intake(hm);
         shooter = new Shooter(hm);
         drivetrain = new Drivetrain(hm);
         flowerIntaker = new FlowerIntaker(hm);
+        gate = new Gate(hm);
         tC = new TelemetryControl(t);
         tC
                 .subscribe(intake)
                 .subscribe(shooter)
                 .subscribe(drivetrain)
-                .subscribe(flowerIntaker);
+                .subscribe(flowerIntaker)
+                .subscribe(gate);
     }
 
     public void stop() {
@@ -33,5 +37,6 @@ public class Robot {
         intake.setPower(0);
         shooter.setPower(0);
         drivetrain.setPowers(0,0,0,0);
+        gate.toggleGate(false);
     }
 }

@@ -50,11 +50,11 @@ public class shootNMove extends LinearOpMode {
                     isGateOpen = true;    // final 2000ms open
                 }
 
-                robot.intake.toggleGate(isGateOpen);
+                robot.gate.toggleGate(isGateOpen);
             }
             timer.reset();
 
-            robot.intake.toggleGate(false);
+            robot.gate.toggleGate(false);
             robot.intake.run(false);
             robot.shooter.run(false);
 

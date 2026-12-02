@@ -17,8 +17,8 @@ public class Intake implements SubsystemBase, TelemetryObservable {
     private boolean running = false;
     private boolean reverse = false;
     private double speed = 1;
-    private boolean gateOpen = false;
-    public static double pos = 0;
+//    private boolean gateOpen = false;
+//    public static double pos = 0;
 
     public Intake(HardwareMap HM){
         this.intakemotor = HM.get(DcMotorEx.class, "intake");
@@ -41,18 +41,18 @@ public class Intake implements SubsystemBase, TelemetryObservable {
         }
     }
 
-    public void toggleGate(boolean runGate) {
-        if (runGate) {
-            this.gate.setPosition(0.7);
-        } else {
-            this.gate.setPosition(1);
-        }
-        this.gateOpen = runGate;
-    }
-
-    public void setGate() {
-        this.gate.setPosition(this.pos);
-    }
+//    public void toggleGate(boolean runGate) {
+//        if (runGate) {
+//            this.gate.setPosition(0.7);
+//        } else {
+//            this.gate.setPosition(1);
+//        }
+//        this.gateOpen = runGate;
+//    }
+//
+//    public void setGate() {
+//        this.gate.setPosition(this.pos);
+//    }
     public void setPower(double p) {
         this.intakemotor.setPower(0);
     }
@@ -69,8 +69,8 @@ public class Intake implements SubsystemBase, TelemetryObservable {
     public void updateTelemetry(Telemetry telemetry) {
         telemetry.addData("Is running?", this.running);
         telemetry.addData("Reverse?", this.reverse);
-        telemetry.addData("Gate position", this.gate.getPosition());
-        telemetry.addData("Gate state", this.gateOpen);
+//        telemetry.addData("Gate position", this.gate.getPosition());
+//        telemetry.addData("Gate state", this.gateOpen);
         telemetry.addLine();
     }
 }

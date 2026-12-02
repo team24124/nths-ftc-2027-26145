@@ -15,7 +15,7 @@ public class testGate extends OpMode {
 
     @Override
     public void loop() {
-        robot.intake.setGate();
+        robot.gate.setGate();
     }
 
     @Override

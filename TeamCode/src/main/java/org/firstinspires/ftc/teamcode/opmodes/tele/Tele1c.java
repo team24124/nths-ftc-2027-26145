@@ -25,7 +25,7 @@ public class Tele1c extends OpMode {
 
         robot = new Robot(hardwareMap, telemetry);
         g1 = new GamepadEx(gamepad1);
-        robot.intake.toggleGate(false);
+        robot.gate.toggleGate(false);
     }
 
     @Override
@@ -40,7 +40,7 @@ public class Tele1c extends OpMode {
         robot.shooter.run(g1.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) >= 0.1);
         robot.shooter.reverse(g1.isDown(GamepadKeys.Button.RIGHT_BUMPER));
 
-        robot.intake.toggleGate(g1.isDown(GamepadKeys.Button.A));
+        robot.gate.toggleGate(g1.isDown(GamepadKeys.Button.A));
 
         robot.flowerIntaker.toggleFlowerIntaker(g1.isDown(GamepadKeys.Button.B));
 

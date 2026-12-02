@@ -1,5 +1,3 @@
-/*
-
 package org.firstinspires.ftc.teamcode.hardware.subsystems;
 
 import com.acmerobotics.dashboard.config.Config;
@@ -43,4 +41,3 @@ public class Gate implements SubsystemBase, TelemetryObservable {
         telemetry.addLine();
     }
 }
-*/
