@@ -46,7 +46,7 @@ public class Robot {
         tC.unsubscribeAll();
         intake.setPower(0);
         shooter.setPower(0);
-        drivetrain.setPowers(0,0,0,0);
+        pd.stop();
         gate.toggleGate(false);
         pose = pd.getPose();
     }

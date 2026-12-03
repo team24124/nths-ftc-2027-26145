@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.utility.interfaces.TelemetryObservable;
 
 public class PedroDrive extends SubsystemBase implements TelemetryObservable {
-    private final Follower follower;
+    public final Follower follower;
     public PedroDrive(HardwareMap HM) {
         follower = Constants.create(HM);
         follower.setPose(pose);
@@ -34,6 +34,10 @@ public class PedroDrive extends SubsystemBase implements TelemetryObservable {
         return follower.pose();
     }
 
+    public void stop() {
+        follower.stop();
+    }
+
     @Override
     public String getName() {
         return "Pedro Drive";
@@ -44,6 +48,12 @@ public class PedroDrive extends SubsystemBase implements TelemetryObservable {
         t.addData("X", follower.pose().x());
         t.addData("Y", follower.pose().y());
         t.addData("Heading", Math.toDegrees(follower.pose().heading()));
+
+        if (follower.currentPath() != null) {
+            t.addData("Current path distance remaining", follower.distanceToEndpoint());
+            t.addData("Path number", follower.pathIndex());
+        }
+
         t.addLine();
     }
 }
