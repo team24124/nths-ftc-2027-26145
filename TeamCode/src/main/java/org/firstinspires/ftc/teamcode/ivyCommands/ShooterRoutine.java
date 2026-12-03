@@ -10,7 +10,7 @@ import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.ivy.Command;
 
 import org.firstinspires.ftc.teamcode.hardware.Robot;
-
+//ur a bum btw
 @Config
 public class ShooterRoutine {
     public static double CLOSE_MS = 500;
