@@ -1,10 +1,19 @@
 package org.firstinspires.ftc.teamcode.opmodes.auton;
 
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.deadline;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.hardware.Robot;
+import org.firstinspires.ftc.teamcode.ivyCommands.RunDB;
+import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
 
 @Autonomous(name = "Shoot Move Forward", group = "!")
 public class shootNMove extends LinearOpMode {
@@ -12,61 +21,18 @@ public class shootNMove extends LinearOpMode {
     @Override
     public void runOpMode() {
         Robot robot = new Robot(hardwareMap, telemetry);
-        ElapsedTime timer = new ElapsedTime();
+        Scheduler.reset();
 
         waitForStart();
-        if (opModeIsActive()) {
-            timer.reset();
-            while (opModeIsActive() && timer.milliseconds() < 3000) {
-                robot.shooter.run(true);
-            }
-
-            final double CLOSE_MS      = 500;   // every closed phase
-            final double OPEN_PULSE_MS = 200;   // each short open pulse
-            final int    PULSES        = 3;     // number of short open pulses
-            final double FINAL_OPEN_MS = 2000;  // last long open
-
-            double cycleMs       = CLOSE_MS + OPEN_PULSE_MS;        // 700 (close then open)
-            double pulsesEnd     = PULSES * cycleMs;                // 2100
-            double finalCloseEnd = pulsesEnd + CLOSE_MS;            // 2600
-            double totalTime     = finalCloseEnd + FINAL_OPEN_MS;   // 4600
-
-            timer.reset();
-
-            while (opModeIsActive() && timer.milliseconds() < totalTime) {
-                robot.shooter.run(true);
-                robot.intake.run(true);
-
-                double t = timer.milliseconds();
-                boolean isGateOpen;
-
-                if (t < pulsesEnd) {
-                    // Repeating 700ms cycle: first 500ms closed, last 200ms open
-                    double timeInCycle = t % cycleMs;
-                    isGateOpen = (timeInCycle >= CLOSE_MS);
-                } else if (t < finalCloseEnd) {
-                    isGateOpen = false;   // final 500ms close
-                } else {
-                    isGateOpen = true;    // final 2000ms open
-                }
-
-                robot.gate.toggleGate(isGateOpen);
-            }
-            timer.reset();
-
-            robot.gate.toggleGate(false);
-            robot.intake.run(false);
-            robot.shooter.run(false);
-
-            robot.drivetrain.fl.setPower(-0.5);
-            robot.drivetrain.fr.setPower(-0.5);
-            robot.drivetrain.bl.setPower(-0.5);
-            robot.drivetrain.br.setPower(-0.5);
-
-            while (opModeIsActive() && timer.milliseconds() < 600) {idle();}
-
-            robot.stop();
-
+        schedule(sequential(
+                ShooterRoutine.create(robot),
+                deadline(waitMs(600), RunDB.create(robot.drivetrain, -0.5, -0.5, -0.5, -0.5))
+        ));
+        while (opModeIsActive()) {
+            Scheduler.execute();
+            robot.tC.update();
         }
+
+        robot.stop();
     }
 }

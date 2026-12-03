@@ -13,20 +13,26 @@ public class Gate implements SubsystemBase, TelemetryObservable {
     private final Servo gate;
     private boolean gateOpen = false;
     public static double pos = 0;
+    public static double open = 1;
+    public static double close = 0.7;
     public Gate(HardwareMap HM){
         this.gate = HM.get(Servo.class, "gate");
         this.gate.setPosition(1);
     }
     public void toggleGate(boolean runGate) {
         if (runGate) {
-            this.gate.setPosition(0.7);
+            this.gate.setPosition(open);
         } else {
-            this.gate.setPosition(1);
+            this.gate.setPosition(close);
         }
         this.gateOpen = runGate;
     }
     public void setGate() {
         this.gate.setPosition(this.pos);
+    }
+
+    public double getPos() {
+        return this.gate.getPosition();
     }
 
     @Override

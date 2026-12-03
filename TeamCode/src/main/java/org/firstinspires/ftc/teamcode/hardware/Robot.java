@@ -30,6 +30,7 @@ public class Robot {
                 .subscribe(drivetrain)
                 .subscribe(flowerIntaker)
                 .subscribe(gate);
+        gate.toggleGate(false);
     }
 
     public void stop() {

@@ -14,31 +14,28 @@ import org.firstinspires.ftc.teamcode.hardware.Robot;
 @Config
 public class ShooterRoutine {
     public static double CLOSE_MS = 500;
-    public static double OPEN_MS = 300;
+    public static double OPEN_MS = 200;
     public static double FINAL_OPEN_MS = 500;
 
     public static Command create(Robot robot) {
-        return sequential(
-                CloseGate.create(robot.gate),
-                race(
-                        infinite(() -> RunShooter.create(robot.shooter)),
-                        infinite(() -> RunIntake.create(robot.intake)),
-                        sequential(
-                                repeat(
-                                        sequential(
-                                                waitMs(CLOSE_MS),
-                                                OpenGate.create(robot.gate),
-                                                waitMs(OPEN_MS),
-                                                CloseGate.create(robot.gate)
-                                        ), 3
-                                ),
+        return race(
+                    RunShooter.create(robot.shooter),
+                    RunIntake.create(robot.intake),
+                    sequential(
+                            repeat(
+                                    sequential(
+                                            waitMs(CLOSE_MS),
+                                            OpenGate.create(robot.gate),
+                                            waitMs(OPEN_MS),
+                                            CloseGate.create(robot.gate)
+                                    ), 3
+                            ),
 
-                                waitMs(CLOSE_MS),
-                                OpenGate.create(robot.gate),
-                                waitMs(FINAL_OPEN_MS),
-                                CloseGate.create(robot.gate)
-                        )
-                )
+                            waitMs(CLOSE_MS),
+                            OpenGate.create(robot.gate),
+                            waitMs(FINAL_OPEN_MS),
+                            CloseGate.create(robot.gate)
+                    )
         );
     }
 }

@@ -11,6 +11,7 @@ public class CloseGate {
                 .setExecute(() -> {
                     gate.toggleGate(false);
                 })
+                .setDone(() -> gate.getPos() == gate.close)
                 .requiring(gate);
     }
 }

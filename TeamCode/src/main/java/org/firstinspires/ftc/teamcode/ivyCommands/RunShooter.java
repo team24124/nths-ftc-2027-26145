@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.ivyCommands;
 
+import static com.pedropathing.ivy.commands.Commands.infinite;
+
 import com.pedropathing.ivy.Command;
 
 import org.firstinspires.ftc.teamcode.hardware.subsystems.Shooter;
