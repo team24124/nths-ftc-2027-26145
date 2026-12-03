@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.opmodes.auton;
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.pose;
+
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -54,7 +56,6 @@ public class ShootPark extends LinearOpMode {
 
         waitForStart();
         schedule(autoRoutine());
-        robot.gate.toggleGate(false);
 
         while (opModeIsActive()) {
             follower.update();
@@ -74,6 +75,7 @@ public class ShootPark extends LinearOpMode {
         }
 
         robot.stop();
+        pose = follower.pose();
     }
 
     public Path path1() {

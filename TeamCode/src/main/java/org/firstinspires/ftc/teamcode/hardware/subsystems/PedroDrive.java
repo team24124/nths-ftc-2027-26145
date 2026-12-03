@@ -1,0 +1,49 @@
+package org.firstinspires.ftc.teamcode.hardware.subsystems;
+
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.pose;
+
+import com.arcrobotics.ftclib.command.SubsystemBase;
+import com.pedropathing.drivetrain.DrivePowers;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.math.Pose;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.utility.interfaces.TelemetryObservable;
+
+public class PedroDrive extends SubsystemBase implements TelemetryObservable {
+    private final Follower follower;
+    public PedroDrive(HardwareMap HM) {
+        follower = Constants.create(HM);
+        follower.setPose(pose);
+        follower.update();
+    }
+
+    public void drive(double x, double y, double rx) {
+        DrivePowers powers = ManualDrive.fieldCentric(
+                y, x, rx,
+                follower.pose().heading()
+        );
+        follower.manual(powers);
+        follower.update();
+    }
+
+    public Pose getPose() {
+        return follower.pose();
+    }
+
+    @Override
+    public String getName() {
+        return "Pedro Drive";
+    }
+
+    @Override
+    public void updateTelemetry(Telemetry t) {
+        t.addData("X", follower.pose().x());
+        t.addData("Y", follower.pose().y());
+        t.addData("Heading", Math.toDegrees(follower.pose().heading()));
+        t.addLine();
+    }
+}
