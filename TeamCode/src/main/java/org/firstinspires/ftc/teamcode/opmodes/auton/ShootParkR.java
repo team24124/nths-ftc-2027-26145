@@ -10,12 +10,13 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.pose;
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.team;
 import org.firstinspires.ftc.teamcode.hardware.Robot;
 import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
 
-@Autonomous(name = "Shoot Park", group = "Autonomous")
-public class ShootPark extends OpMode {
+@Autonomous(name = "Shoot Park Red", group = "Autonomous")
+public class ShootParkR extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose autothing = poseFactory.of(58.5549, 8.7861, 270);
@@ -28,7 +29,7 @@ public class ShootPark extends OpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                ShooterRoutine.create(robot),
+                //ShooterRoutine.create(robot),
                 follow(robot.pd.follower, path1()),
                 follow(robot.pd.follower, path2())
         );
@@ -45,9 +46,15 @@ public class ShootPark extends OpMode {
     @Override
     public void init() {
         Scheduler.reset();
+        pose = autothing;
+        team = false;
         robot = new Robot(hardwareMap, telemetry);
-        schedule(autoRoutine());
         robot.pd.follower.update();
+    }
+
+    @Override
+    public void start() {
+        schedule(autoRoutine());
     }
 
     @Override
