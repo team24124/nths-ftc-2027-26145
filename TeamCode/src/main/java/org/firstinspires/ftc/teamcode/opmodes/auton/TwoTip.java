@@ -12,8 +12,12 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.pose;
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.team;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.hardware.Robot;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.Shooter;
@@ -24,10 +28,7 @@ import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "2 tip", group = "Autonomous")
-public class TwoTip extends LinearOpMode {
-
-    private Follower follower;
-
+public class TwoTip extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(58.1264, 7.9037, -90);
@@ -66,77 +67,71 @@ public class TwoTip extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
 
-                ShooterRoutine.create(robot),
-                follow(follower, backup()),
-                follow(follower, rotate()),
-                follow(follower, gotoflower1()),
+                //ShooterRoutine.create(robot),
+                follow(robot.pd.follower, backup()),
+                follow(robot.pd.follower, rotate()),
+                follow(robot.pd.follower, gotoflower1()),
 
-                OpenFlowerIntaker.create(robot.flowerIntaker),
-                parallel(
-                        RunIntake.create(robot.intake),
-                        sequential(
-                                follow(follower, collectflower1()),
-                                follow(follower, backoutofflower1())
-                        )
-                ),
-                CloseFlowerIntaker.create(robot.flowerIntaker),
+//                OpenFlowerIntaker.create(robot.flowerIntaker),
+//                parallel(
+//                        RunIntake.create(robot.intake),
+//                        sequential(
+//                                follow(robot.pd.follower, collectflower1()),
+//                                follow(robot.pd.follower, backoutofflower1())
+//                        )
+//                ),
+//                CloseFlowerIntaker.create(robot.flowerIntaker),
 
 
-                follow(follower, rotate_2()),
-                follow(follower, gotoshootingpointa()),
-                follow(follower, rotate_3()),
-                follow(follower, gotoshootingpointb()),
-                ShooterRoutine.create(robot),
+                follow(robot.pd.follower, rotate_2()),
+                follow(robot.pd.follower, gotoshootingpointa()),
+                follow(robot.pd.follower, rotate_3()),
+                follow(robot.pd.follower, gotoshootingpointb()),
+                //ShooterRoutine.create(robot),
 
-                follow(follower, gotoflower2()),
-                OpenFlowerIntaker.create(robot.flowerIntaker),
-                parallel(
-                        RunIntake.create(robot.intake),
-                        sequential(
-                                follow(follower, collectflower2()),
-                                follow(follower, backoutofflower2())
-                        )
-                ),
-                CloseFlowerIntaker.create(robot.flowerIntaker),
+//                follow(follower, gotoflower2()),
+//                OpenFlowerIntaker.create(robot.flowerIntaker),
+//                parallel(
+//                        RunIntake.create(robot.intake),
+//                        sequential(
+//                                follow(robot.pd.follower, collectflower2()),
+//                                follow(robot.pd.follower, backoutofflower2())
+//                        )
+//                ),
+//                CloseFlowerIntaker.create(robot.flowerIntaker),
 
-                follow(follower, gotoshootingpoint()),
-                ShooterRoutine.create(robot),
+                follow(robot.pd.follower, gotoshootingpoint()),
+               // ShooterRoutine.create(robot),
 
-                follow(follower, backup_2()),
-                follow(follower, rotate_4()),
-                follow(follower, park())
+                follow(robot.pd.follower, backup_2()),
+                follow(robot.pd.follower, rotate_4()),
+                follow(robot.pd.follower, park())
         );
     }
 
     @Override
-    public void runOpMode() {
+    public void init() {
         Scheduler.reset();
-        follower = Constants.create(hardwareMap);
-        follower.setPose(start);
-        follower.update();
-
+        pose = start;
+        team = false;
         robot = new Robot(hardwareMap, telemetry);
+        robot.pd.follower.update();
+    }
 
-        waitForStart();
+    @Override
+    public void start() {
         schedule(autoRoutine());
+    }
 
-        while (opModeIsActive()) {
-            follower.update();
-            Scheduler.execute();
+    @Override
+    public void loop() {
+        robot.pd.follower.update();
+        Scheduler.execute();
+        robot.tC.update();
+    }
 
-            telemetry.addData("x", follower.pose().x());
-            telemetry.addData("y", follower.pose().y());
-            telemetry.addData("heading", follower.pose().heading());
-
-            if (follower.currentPath() != null) {
-                telemetry.addData("Current path distance remaining", follower.distanceToEndpoint());
-                telemetry.addData("Path number", follower.pathIndex());
-            }
-
-            telemetry.update();
-            robot.tC.update();
-        }
-
+    @Override
+    public void stop() {
         robot.stop();
     }
 

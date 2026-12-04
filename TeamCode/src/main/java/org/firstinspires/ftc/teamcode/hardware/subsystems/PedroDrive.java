@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.hardware.subsystems;
 
 import static org.firstinspires.ftc.teamcode.utility.PoseStorage.pose;
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.team;
 
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.pedropathing.drivetrain.DrivePowers;
@@ -14,7 +15,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.utility.interfaces.TelemetryObservable;
 
 public class PedroDrive extends SubsystemBase implements TelemetryObservable {
-    private final Follower follower;
+    public final Follower follower;
     public PedroDrive(HardwareMap HM) {
         follower = Constants.create(HM);
         follower.setPose(pose);
@@ -22,16 +23,25 @@ public class PedroDrive extends SubsystemBase implements TelemetryObservable {
     }
 
     public void drive(double x, double y, double rx) {
+        if (team) {
+            y = -y;
+        } else {
+            x = -x;
+        }
         DrivePowers powers = ManualDrive.fieldCentric(
-                y, x, rx,
+                y, x, -rx,
                 follower.pose().heading()
         );
-        follower.manual(powers);
+        ManualDrive.driveOrHold(follower, powers);
         follower.update();
     }
 
     public Pose getPose() {
         return follower.pose();
+    }
+
+    public void stop() {
+        follower.stop();
     }
 
     @Override
@@ -44,6 +54,15 @@ public class PedroDrive extends SubsystemBase implements TelemetryObservable {
         t.addData("X", follower.pose().x());
         t.addData("Y", follower.pose().y());
         t.addData("Heading", Math.toDegrees(follower.pose().heading()));
+
+        if (follower.currentPath() != null) {
+            t.addData("Current path distance remaining", follower.distanceToEndpoint());
+            t.addData("Path number", follower.pathIndex());
+        }
+
+        t.addData("Mode", follower.mode());
+        t.addData("Pose", pose);
+        t.addData("Team", team);
         t.addLine();
     }
 }
