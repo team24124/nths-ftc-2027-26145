@@ -16,7 +16,7 @@ import static org.firstinspires.ftc.teamcode.utility.PoseStorage.team;
 import org.firstinspires.ftc.teamcode.hardware.Robot;
 import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
 
-@Autonomous(name = "Shoot Park Blue", group = "Autonomous")
+@Autonomous(name = "Shoot Park Blue", group = "!")
 public class ShootParkB extends OpMode{
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -28,7 +28,7 @@ public class ShootParkB extends OpMode{
 
     public Command autoRoutine() {
         return sequential(
-                //ShooterRoutine.create(robot),
+                ShooterRoutine.create(robot),
                 follow(robot.pd.follower, path1()),
                 follow(robot.pd.follower, path2())
         );

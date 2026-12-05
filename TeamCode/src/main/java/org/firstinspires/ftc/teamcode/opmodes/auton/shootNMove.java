@@ -15,7 +15,7 @@ import org.firstinspires.ftc.teamcode.hardware.Robot;
 import org.firstinspires.ftc.teamcode.ivyCommands.RunDB;
 import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
 
-@Autonomous(name = "Shoot Move Forward", group = "!")
+@Autonomous(name = "Shoot Move Forward", group = "Autonomous")
 public class shootNMove extends LinearOpMode {
 
     @Override

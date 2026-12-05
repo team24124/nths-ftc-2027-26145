@@ -1,0 +1,56 @@
+package org.firstinspires.ftc.teamcode.opmodes.tele;
+
+import com.arcrobotics.ftclib.gamepad.GamepadEx;
+import com.arcrobotics.ftclib.gamepad.GamepadKeys;
+import com.qualcomm.hardware.lynx.LynxModule;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.hardware.Robot;
+
+import java.util.List;
+
+@TeleOp(name = "Teleop 2c Robot Centric", group = "Backup")
+public class Tele2cRC extends OpMode {
+    private Robot robot;
+    private GamepadEx g1, g2;
+
+    private List<LynxModule> hubs;
+    @Override
+    public void init() {
+        hubs = hardwareMap.getAll(LynxModule.class);
+        for (LynxModule hub : hubs) {
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
+        }
+
+        robot = new Robot(hardwareMap, telemetry);
+        g1 = new GamepadEx(gamepad1);
+        g2 = new GamepadEx(gamepad2);
+    }
+
+    @Override
+    public void loop() {
+        for (LynxModule hub : hubs) {
+            hub.clearBulkCache();
+        }
+
+        robot.intake.run(g2.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) >= 0.1);
+        robot.intake.reverse(g2.isDown(GamepadKeys.Button.LEFT_BUMPER));
+
+        robot.shooter.run(g2.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) >= 0.1);
+        robot.shooter.reverse(g2.isDown(GamepadKeys.Button.RIGHT_BUMPER));
+
+        robot.gate.toggleGate(g2.isDown(GamepadKeys.Button.A));
+
+        robot.flowerIntaker.toggleFlowerIntaker(g2.isDown(GamepadKeys.Button.B));
+
+        robot.drivetrain.run(g1.getLeftX() * 1.1, g1.getLeftY(), g1.getRightX());
+
+        robot.tC.update();
+    }
+
+    @Override
+    public void stop() {
+        robot.stop();
+    }
+}

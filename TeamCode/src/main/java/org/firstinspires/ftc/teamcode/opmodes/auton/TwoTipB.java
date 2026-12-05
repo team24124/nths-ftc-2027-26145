@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode.opmodes.auton;
 
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
@@ -12,11 +14,22 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.pose;
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.team;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.hardware.Robot;
+import org.firstinspires.ftc.teamcode.hardware.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.ivyCommands.CloseFlowerIntaker;
+import org.firstinspires.ftc.teamcode.ivyCommands.OpenFlowerIntaker;
+import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
 
-public class TwoTipB {
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+
+@Autonomous(name = "TwoTipB", group = "!")
+public class TwoTipB extends OpMode {
 
     private Robot robot;
     private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
@@ -61,6 +74,8 @@ public class TwoTipB {
 
     public Command autoRoutine() {
         return sequential(
+                ShooterRoutine.create(robot),
+
                 follow(robot.pd.follower, path1()),
                 follow(robot.pd.follower, path0()),
                 follow(robot.pd.follower, gardengrab()),
@@ -68,21 +83,33 @@ public class TwoTipB {
                 follow(robot.pd.follower, path2()),
                 follow(robot.pd.follower, path3()),
                 follow(robot.pd.follower, shootsetup2()),
+                ShooterRoutine.create(robot),
+
                 follow(robot.pd.follower, path4()),
                 follow(robot.pd.follower, path5()),
                 follow(robot.pd.follower, path6()),
                 follow(robot.pd.follower, path7()),
+                OpenFlowerIntaker.create(robot.flowerIntaker),
                 follow(robot.pd.follower, flower1()),
                 follow(robot.pd.follower, path8()),
+                CloseFlowerIntaker.create(robot.flowerIntaker),
+
                 follow(robot.pd.follower, path9()),
                 follow(robot.pd.follower, path10()),
                 follow(robot.pd.follower, shootsetup3()),
+                ShooterRoutine.create(robot),
+
                 follow(robot.pd.follower, path11()),
                 follow(robot.pd.follower, path12()),
+                OpenFlowerIntaker.create(robot.flowerIntaker),
                 follow(robot.pd.follower, flower2()),
                 follow(robot.pd.follower, path13()),
+                CloseFlowerIntaker.create(robot.flowerIntaker),
+
                 follow(robot.pd.follower, path14()),
                 follow(robot.pd.follower, shootsetup4()),
+                ShooterRoutine.create(robot),
+
                 follow(robot.pd.follower, path15()),
                 follow(robot.pd.follower, park())
         );
@@ -182,5 +209,31 @@ public class TwoTipB {
 
     public Path park() {
         return Paths.line(path15, park).tangent();
+    }
+
+    @Override
+    public void init() {
+        Scheduler.reset();
+        pose = shootsetup1;
+        team = false;
+        robot = new Robot(hardwareMap, telemetry);
+        robot.pd.follower.update();
+    }
+
+    @Override
+    public void start() {
+        schedule(autoRoutine());
+    }
+
+    @Override
+    public void loop() {
+        robot.pd.follower.update();
+        Scheduler.execute();
+        robot.tC.update();
+    }
+
+    @Override
+    public void stop() {
+        robot.stop();
     }
 }
