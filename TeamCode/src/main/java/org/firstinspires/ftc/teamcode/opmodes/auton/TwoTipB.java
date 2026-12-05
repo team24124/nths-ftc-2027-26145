@@ -3,11 +3,22 @@ package org.firstinspires.ftc.teamcode.opmodes.auton;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import org.firstinspires.ftc.teamcode.hardware.Robot;
 
 public class TwoTipB {
 
+    private Robot robot;
     private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
 
     private final Pose shootsetup1 = poseFactory.of(57.967, 8.7376, 270);
@@ -47,6 +58,35 @@ public class TwoTipB {
     private final Pose shootsetup4 = poseFactory.of(59.8086, 131.6651, 90);
     private final Pose path15 = poseFactory.of(59.9316, 107.9383, 90.2969);
     private final Pose park = poseFactory.of(14.568, 94.0465, -162.9737);
+
+    public Command autoRoutine() {
+        return sequential(
+                follow(robot.pd.follower, path1()),
+                follow(robot.pd.follower, path0()),
+                follow(robot.pd.follower, gardengrab()),
+                follow(robot.pd.follower, path1_2()),
+                follow(robot.pd.follower, path2()),
+                follow(robot.pd.follower, path3()),
+                follow(robot.pd.follower, shootsetup2()),
+                follow(robot.pd.follower, path4()),
+                follow(robot.pd.follower, path5()),
+                follow(robot.pd.follower, path6()),
+                follow(robot.pd.follower, path7()),
+                follow(robot.pd.follower, flower1()),
+                follow(robot.pd.follower, path8()),
+                follow(robot.pd.follower, path9()),
+                follow(robot.pd.follower, path10()),
+                follow(robot.pd.follower, shootsetup3()),
+                follow(robot.pd.follower, path11()),
+                follow(robot.pd.follower, path12()),
+                follow(robot.pd.follower, flower2()),
+                follow(robot.pd.follower, path13()),
+                follow(robot.pd.follower, path14()),
+                follow(robot.pd.follower, shootsetup4()),
+                follow(robot.pd.follower, path15()),
+                follow(robot.pd.follower, park())
+        );
+    }
 
     public Path path1() {
         return Paths.line(shootsetup1, path1).linear(shootsetup1, path1);
