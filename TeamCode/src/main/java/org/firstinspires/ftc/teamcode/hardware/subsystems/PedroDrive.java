@@ -36,6 +36,11 @@ public class PedroDrive extends SubsystemBase implements TelemetryObservable {
         follower.update();
     }
 
+    public void driveRC(double x, double y, double rx) {
+        ManualDrive.driveOrHold(follower, y, x, rx);
+        follower.update();
+    }
+
     public Pose getPose() {
         return follower.pose();
     }
