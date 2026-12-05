@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.opmodes.tele;
 
+import static org.firstinspires.ftc.teamcode.utility.AutoAim.autoAim;
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.team;
+
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
 import com.qualcomm.hardware.lynx.LynxModule;
@@ -7,6 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.hardware.Robot;
+import org.firstinspires.ftc.teamcode.utility.AutoAim;
 
 import java.util.List;
 
@@ -43,7 +47,7 @@ public class Tele1c extends OpMode {
 
         robot.flowerIntaker.toggleFlowerIntaker(g1.isDown(GamepadKeys.Button.B));
 
-        robot.pd.drive(g1.getLeftX() * 1.1, g1.getLeftY(), g1.getRightX());
+        robot.pd.drive(g1.getLeftX() * 1.1, g1.getLeftY(), autoAim(g1.isDown(GamepadKeys.Button.RIGHT_STICK_BUTTON), g1.getRightX(), team, robot.pd.getPose()));
 
         robot.tC.update();
     }
