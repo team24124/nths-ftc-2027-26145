@@ -47,7 +47,11 @@ public class Tele1c extends OpMode {
 
         robot.flowerIntaker.toggleFlowerIntaker(g1.isDown(GamepadKeys.Button.B));
 
-        robot.pd.drive(g1.getLeftX() * 1.1, g1.getLeftY(), autoAim(g1.isDown(GamepadKeys.Button.RIGHT_STICK_BUTTON), g1.getRightX(), team, robot.pd.getPose()));
+        robot.pd.drive(g1.getLeftX() * 1.1, g1.getLeftY(), autoAim(g1.isDown(GamepadKeys.Button.DPAD_UP), g1.getRightX(), team, robot.pd.getPose()));
+
+        if (g1.wasJustPressed(GamepadKeys.Button.X)) {
+            robot.pd.calibrate(team);
+        }
 
         robot.tC.update();
     }
