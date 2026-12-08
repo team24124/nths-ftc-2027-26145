@@ -1,10 +1,13 @@
 package org.firstinspires.ftc.teamcode.opmodes.tele;
 
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static org.firstinspires.ftc.teamcode.utility.AutoAim.autoAim;
 import static org.firstinspires.ftc.teamcode.utility.PoseStorage.team;
 
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
+import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -48,7 +51,12 @@ public class Tele2c extends OpMode {
 
         robot.flowerIntaker.toggleFlowerIntaker(g2.isDown(GamepadKeys.Button.B));
 
-        robot.pd.drive(g1.getLeftX() * 1.1, g1.getLeftY(), autoAim(g1.isDown(GamepadKeys.Button.RIGHT_STICK_BUTTON), g1.getRightX(), team, robot.pd.getPose()));
+        if (g1.isDown(GamepadKeys.Button.DPAD_UP)) {
+            schedule(follow(robot.pd.follower, autoAim(team, robot.pd.getPose())));
+            Scheduler.execute();
+        } else {
+            robot.pd.drive(g1.getLeftX() * 1.1, g1.getLeftY(), g1.getRightX());
+        }
 
         robot.tC.update();
     }

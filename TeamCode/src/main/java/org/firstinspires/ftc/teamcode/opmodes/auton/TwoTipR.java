@@ -30,7 +30,7 @@ public class TwoTipR extends OpMode {
     private Robot robot;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose shootsetup1 = poseFactory.of(57.967, 8.7376, 270);
+    private final Pose shootsetup1 = poseFactory.of(58, 8, 270);
     private final Pose path1 = poseFactory.of(57.844, 18.5578, 270);
     private final Pose path0Start = poseFactory.of(57.844, 18.5578, 180);
     private final Pose path0 = poseFactory.of(45.7655, 8.6577, 180);

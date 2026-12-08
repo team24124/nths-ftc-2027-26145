@@ -18,11 +18,12 @@ import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
 
 @Autonomous(name = "Shoot Park Blue", group = "!")
 public class ShootParkB extends OpMode{
-    private final PoseFactory poseFactory = PoseFactory.degrees();
+    private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
 
-    private final Pose autothing = poseFactory.of(83.1604, 132.1098, 90);
-    private final Pose path1 = poseFactory.of(124.7866, 112.33, 90);
-    private final Pose point2 = poseFactory.of(127.6696, 50.8957, 92.6868);
+    private final Pose autothing = poseFactory.of(58, 8, 270);
+    private final Pose path1 = poseFactory.of(23.1799, 33.6417, 270);
+    private final Pose point2Start = poseFactory.of(23.1799, 33.6417, 270);
+    private final Pose point2 = poseFactory.of(15.1586, 94.526, 270);
 
     private Robot robot;
 
