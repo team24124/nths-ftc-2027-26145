@@ -1,12 +1,19 @@
 package org.firstinspires.ftc.teamcode.opmodes.tele;
 
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import static org.firstinspires.ftc.teamcode.utility.AutoAim.autoAim;
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.team;
+
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
+import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.hardware.Robot;
+import org.firstinspires.ftc.teamcode.utility.AutoAim;
 
 import java.util.List;
 
@@ -25,6 +32,7 @@ public class Tele1c extends OpMode {
 
         robot = new Robot(hardwareMap, telemetry);
         g1 = new GamepadEx(gamepad1);
+        Scheduler.reset();
     }
 
     @Override
@@ -44,6 +52,10 @@ public class Tele1c extends OpMode {
         robot.flowerIntaker.toggleFlowerIntaker(g1.isDown(GamepadKeys.Button.B));
 
         robot.pd.drive(g1.getLeftX() * 1.1, g1.getLeftY(), g1.getRightX());
+
+        if (g1.wasJustPressed(GamepadKeys.Button.X)) {
+            robot.pd.calibrate(team);
+        }
 
         robot.tC.update();
     }

@@ -4,6 +4,7 @@ import static org.firstinspires.ftc.teamcode.utility.PoseStorage.pose;
 import static org.firstinspires.ftc.teamcode.utility.PoseStorage.team;
 
 import com.arcrobotics.ftclib.command.SubsystemBase;
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
@@ -16,6 +17,7 @@ import org.firstinspires.ftc.teamcode.utility.interfaces.TelemetryObservable;
 
 public class PedroDrive extends SubsystemBase implements TelemetryObservable {
     public final Follower follower;
+    private final PoseFactory pf = PoseFactory.degrees();
     public PedroDrive(HardwareMap HM) {
         follower = Constants.create(HM);
         follower.setPose(pose);
@@ -37,7 +39,7 @@ public class PedroDrive extends SubsystemBase implements TelemetryObservable {
     }
 
     public void driveRC(double x, double y, double rx) {
-        ManualDrive.driveOrHold(follower, y, x, rx);
+        ManualDrive.driveOrHold(follower, y, -x, -rx);
         follower.update();
     }
 
@@ -47,6 +49,14 @@ public class PedroDrive extends SubsystemBase implements TelemetryObservable {
 
     public void stop() {
         follower.stop();
+    }
+
+    public void calibrate(boolean team) {
+        if (team) {
+            pose = pf.of(141.5-9, 8, 0);
+        } else {
+            pose = pf.of(9, 141.5-8, 180);
+        }
     }
 
     @Override

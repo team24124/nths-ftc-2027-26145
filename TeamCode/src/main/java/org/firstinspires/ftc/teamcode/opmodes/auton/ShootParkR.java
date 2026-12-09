@@ -19,7 +19,7 @@ import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
 public class ShootParkR extends OpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose autothing = poseFactory.of(58.5549, 8.7861, 270);
+    private final Pose autothing = poseFactory.of(58, 8, 270);
     private final Pose path1 = poseFactory.of(23.1799, 33.6417, 270);
     private final Pose point2Start = poseFactory.of(23.1799, 33.6417, 270);
     private final Pose point2 = poseFactory.of(15.1586, 94.526, 270);

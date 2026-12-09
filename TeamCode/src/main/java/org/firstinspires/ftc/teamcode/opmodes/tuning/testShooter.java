@@ -11,6 +11,7 @@ public class testShooter extends OpMode {
     @Override
     public void init() {
         robot = new Robot(hardwareMap, telemetry);
+        robot.gate.toggleGate(true);
     }
 
     @Override

@@ -10,6 +10,7 @@ public class CloseFlowerIntaker {
                 .setExecute(() -> {
                     fi.toggleFlowerIntaker(true);
                 })
+                .setDone(() -> fi.getPos() == fi.upPos)
                 .requiring(fi);
     }
 }

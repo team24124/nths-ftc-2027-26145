@@ -25,6 +25,7 @@ public class shootNMove extends LinearOpMode {
 
         waitForStart();
         schedule(sequential(
+                waitMs(15000),
                 ShooterRoutine.create(robot),
                 deadline(waitMs(600), RunDB.create(robot.drivetrain, -0.5, -0.5, -0.5, -0.5))
         ));
