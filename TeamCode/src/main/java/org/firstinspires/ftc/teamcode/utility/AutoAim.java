@@ -44,8 +44,7 @@ public class AutoAim {
         double distance = Math.hypot(dx, dy);
 
         // Angle from robot to target, plus PI (180 deg) so the BACK faces the target
-        double angleToTarget = Math.atan2(dy, dx);
-        double desiredHeading = angleToTarget + Math.PI;
+        double desiredHeading = Math.atan2(dy, dx);
 
         // Nearest point 8 inches from target along the line toward the robot's current pose
         double offset = 8.0;

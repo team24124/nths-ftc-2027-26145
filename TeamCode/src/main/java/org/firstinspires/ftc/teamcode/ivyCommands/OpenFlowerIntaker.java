@@ -10,6 +10,7 @@ public class OpenFlowerIntaker {
                 .setExecute(() -> {
                     fi.toggleFlowerIntaker(true);
                 })
+                .setEnd((endCondition) -> fi.toggleFlowerIntaker(false))
                 .requiring(fi);
     }
 }
