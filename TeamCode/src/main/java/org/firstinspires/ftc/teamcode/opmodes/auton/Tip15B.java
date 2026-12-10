@@ -22,7 +22,7 @@ import org.firstinspires.ftc.teamcode.ivyCommands.OpenFlowerIntaker;
 import org.firstinspires.ftc.teamcode.ivyCommands.RunIntake;
 import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
 
-@Autonomous(name = "Tip 1.5 R", group = "Autonomous")
+@Autonomous(name = "Tip 1.5 B", group = "Autonomous")
 public class Tip15B extends OpMode {
     private Robot robot;
     private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
@@ -30,15 +30,15 @@ public class Tip15B extends OpMode {
     private final Pose start = poseFactory.of(56, 8, 90);
     private final Pose path1 = poseFactory.of(56.1965, 33.4451, 270);
     private final Pose point2 = poseFactory.of(23.5833, 33.901, 270);
-    private final Pose point3 = poseFactory.of(23.7799, 46.528, 180);
-    private final Pose point4 = poseFactory.of(14.5, 46.1349, 180);
+    private final Pose point3 = poseFactory.of(23.7799, 46.528, 270);
+    private final Pose point4 = poseFactory.of(13.02, 46.1349, 180);
     private final Pose point5 = poseFactory.of(24.8608, 45.9384, 180);
     private final Pose point6 = poseFactory.of(25.3521, 118.8502, 90);
     private final Pose point7 = poseFactory.of(60.0884, 118.7028, 90);
     private final Pose point8 = poseFactory.of(60.2358, 131.3297, 90);
     private final Pose point9 = poseFactory.of(60.1375, 118.8502, 90);
     private final Pose point10 = poseFactory.of(46.8719, 118.5063, 90);
-    private final Pose point11 = poseFactory.of(47.1667, 127, 90);
+    private final Pose point11 = poseFactory.of(47.1667, 127.1043, 90);
     private final Pose point12 = poseFactory.of(46.7736, 108.6307, 90);
     private final Pose point13 = poseFactory.of(13.757, 95.4634, 90);
 
@@ -49,6 +49,7 @@ public class Tip15B extends OpMode {
                 follow(robot.pd.follower, path1()),
                 follow(robot.pd.follower, path2()),
                 follow(robot.pd.follower, path3()),
+                waitMs(1000),
                 race(
                         RunIntake.create(robot.intake),
                         OpenFlowerIntaker.create(robot.flowerIntaker),

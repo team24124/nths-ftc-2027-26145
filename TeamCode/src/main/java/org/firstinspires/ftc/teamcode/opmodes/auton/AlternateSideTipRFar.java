@@ -44,7 +44,7 @@ public class AlternateSideTipRFar extends OpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                waitMs(15000),
+                waitMs(ConstantsAuto.delayTime),
                 ShooterRoutine.create(robot),
 
                 follow(robot.pd.follower, path1()),
