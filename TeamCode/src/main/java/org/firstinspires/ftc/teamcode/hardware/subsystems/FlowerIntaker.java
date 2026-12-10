@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.utility.interfaces.TelemetryObservable;
 @Config
 public class FlowerIntaker implements SubsystemBase, TelemetryObservable {
     public static double upPos = 0;
-    public static double downPos = 0.485;
+    public static double downPos = 0.575;
     private Servo servo;
     public FlowerIntaker(HardwareMap hw) {
         this.servo = hw.get(Servo.class, "flower");
