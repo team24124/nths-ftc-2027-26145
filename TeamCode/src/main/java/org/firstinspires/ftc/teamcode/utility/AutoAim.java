@@ -41,32 +41,12 @@ public class AutoAim {
     private static Pose calc(Pose pose, Pose target) {
         double dx = target.x() - pose.x();
         double dy = target.y() - pose.y();
-        double distance = Math.hypot(dx, dy);
 
-        // Angle from robot to target, plus PI (180 deg) so the BACK faces the target
         double desiredHeading = Math.atan2(dy, dx);
 
-        // Nearest point 8 inches from target along the line toward the robot's current pose
-        double offset = 8.0;
-        double desiredX;
-        double desiredY;
+        double epsilonX = pose.x() + 0.01 * Math.cos(desiredHeading);
+        double epsilonY = pose.y() + 0.01 * Math.sin(desiredHeading);
 
-        if (distance > 1e-6) {
-            // Step 8 inches back from target toward pose
-            desiredX = target.x() - offset * (dx / distance);
-            desiredY = target.y() - offset * (dy / distance);
-        } else {
-            // Fallback if robot is already directly on top of the target
-            desiredX = target.x() - offset * Math.cos(pose.heading());
-            desiredY = target.y() - offset * Math.sin(pose.heading());
-        }
-
-        return new Pose(desiredX, desiredY, desiredHeading);
-    }
-
-    private static double normalizeRadians(double angle) {
-        while (angle > Math.PI)  angle -= 2.0 * Math.PI;
-        while (angle < -Math.PI) angle += 2.0 * Math.PI;
-        return angle;
+        return poseFactory.of(epsilonX, epsilonY, desiredHeading);
     }
 }
