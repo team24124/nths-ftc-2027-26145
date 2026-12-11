@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes.tele;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static org.firstinspires.ftc.teamcode.utility.AutoAim.autoAim;
+import static org.firstinspires.ftc.teamcode.utility.PoseStorage.pose;
 import static org.firstinspires.ftc.teamcode.utility.PoseStorage.team;
 
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
@@ -32,6 +33,7 @@ public class Tele1c extends OpMode {
 
         robot = new Robot(hardwareMap, telemetry);
         g1 = new GamepadEx(gamepad1);
+        robot.pd.follower.setPose(pose);
         Scheduler.reset();
     }
 
@@ -61,7 +63,13 @@ public class Tele1c extends OpMode {
             robot.pd.calibrate(team);
         }
 
+        if (g1.wasJustPressed(GamepadKeys.Button.Y)) {
+            team = !team;
+        }
+
         robot.tC.update();
+        robot.pd.follower.update();
+        pose = robot.pd.getPose();
     }
 
     @Override

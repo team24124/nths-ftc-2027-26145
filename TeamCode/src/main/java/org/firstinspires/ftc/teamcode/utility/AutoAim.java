@@ -47,6 +47,6 @@ public class AutoAim {
         double epsilonX = pose.x() + 0.01 * Math.cos(desiredHeading);
         double epsilonY = pose.y() + 0.01 * Math.sin(desiredHeading);
 
-        return poseFactory.of(epsilonX, epsilonY, desiredHeading);
+        return poseFactory.of(epsilonX, epsilonY, desiredHeading + Math.PI);
     }
 }

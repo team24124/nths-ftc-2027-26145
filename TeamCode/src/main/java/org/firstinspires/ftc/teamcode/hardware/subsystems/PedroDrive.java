@@ -53,9 +53,9 @@ public class PedroDrive extends SubsystemBase implements TelemetryObservable {
 
     public void calibrate(boolean team) {
         if (team) {
-            pose = pf.of(141.5-9, 8, 0);
+            follower.setPose(pf.of(141.5-9, 8, 0));
         } else {
-            pose = pf.of(9, 141.5-8, 180);
+            follower.setPose(pf.of(9, 141.5-8, 180));
         }
     }
 
