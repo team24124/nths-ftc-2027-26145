@@ -1,53 +1,51 @@
 package org.firstinspires.ftc.teamcode.hardware;
 
-import static org.firstinspires.ftc.teamcode.utility.PoseStorage.pose;
-
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.hardware.subsystems.FlowerIntaker;
+import org.firstinspires.ftc.teamcode.hardware.subsystems.Drivebase;
+import org.firstinspires.ftc.teamcode.hardware.subsystems.FlowerIntake;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.Gate;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.Intake;
-import org.firstinspires.ftc.teamcode.hardware.subsystems.PedroDrive;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.Shooter;
-import org.firstinspires.ftc.teamcode.hardware.subsystems.Drivetrain;
+import org.firstinspires.ftc.teamcode.hardware.subsystems.Turret;
+import org.firstinspires.ftc.teamcode.utility.PoseStorage;
 import org.firstinspires.ftc.teamcode.utility.TelemetryControl;
 
 public class Robot {
-    public final Intake intake;
-    public final Shooter shooter;
-    public final Drivetrain drivetrain;
-    public final FlowerIntaker flowerIntaker;
-    public final Gate gate;
-    public final PedroDrive pd;
-    public final TelemetryControl tC;
+    public final Drivebase db;
+    public final FlowerIntake fi;
+    public final Gate g;
+    public final Intake i;
+    public final Shooter s;
+    public final Turret t;
+    public final TelemetryControl tc;
+    public Robot(HardwareMap h, Telemetry te) {
+        db = new Drivebase(h);
+        fi = new FlowerIntake(h);
+        g = new Gate(h);
+        i = new Intake(h);
+        s = new Shooter(h);
+        t = new Turret(h);
+        tc = new TelemetryControl(te);
 
-    public Robot(HardwareMap hm, Telemetry t) {
-        intake = new Intake(hm);
-        shooter = new Shooter(hm);
-        drivetrain = new Drivetrain(hm);
-        flowerIntaker = new FlowerIntaker(hm);
-        gate = new Gate(hm);
-        pd = new PedroDrive(hm);
-        tC = new TelemetryControl(t);
-        tC
-                .subscribe(intake)
-                .subscribe(shooter)
-                .subscribe(drivetrain)
-                .subscribe(flowerIntaker)
-                .subscribe(gate)
-                .subscribe(pd);
+        tc
+                .subscribe(db)
+                .subscribe(s)
+                .subscribe(t)
+                .subscribe(g)
+                .subscribe(fi)
+                .subscribe(i);
 
-
-        gate.toggleGate(false);
+        tc.update();
     }
 
     public void stop() {
-        tC.unsubscribeAll();
-        intake.setPower(0);
-        shooter.setPower(0);
-        pd.stop();
-        gate.toggleGate(false);
-        pose = pd.getPose();
+        db.follower.stop();
+        i.overrideIntakePower(0);
+        s.overrideShooterPower(0);
+        t.overrideTurretMotorPower(0);
+        tc.unsubscribeAll();
+        PoseStorage.pose = db.follower.pose();
     }
 }

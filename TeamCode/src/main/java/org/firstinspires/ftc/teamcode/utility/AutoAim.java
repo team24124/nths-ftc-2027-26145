@@ -23,30 +23,22 @@ public class AutoAim {
     public static double blue2Y = 52;
 
     private static final PoseFactory poseFactory = PoseFactory.radians();
-    private static final Controller pid = Controller.proportional(3.9793117803421554);
 
-    public static Path autoAim(boolean team, Pose pose) {
+    public static Pose calc(boolean team, Pose pose) {
         Pose target = team ? getClosestTarget(blue1X, blue1Y, blue2X, blue2Y, pose)
-                           : getClosestTarget(red1X, red1Y, red2X, red2Y, pose);
-        Pose calc = calc(pose, target);
-        return Paths.line(pose, calc).linear(pose, calc);
+                : getClosestTarget(red1X, red1Y, red2X, red2Y, pose);
+
+        double dx = target.x() - pose.x();
+        double dy = target.y() - pose.y();
+
+        double desiredHeading = Math.atan2(dy, dx);
+
+        return poseFactory.of(pose.x(), pose.y(), desiredHeading);
     }
 
     private static Pose getClosestTarget(double x1, double y1, double x2, double y2, Pose pose) {
         double dist1Sq = Math.pow(x1 - pose.x(), 2) + Math.pow(y1 - pose.y(), 2);
         double dist2Sq = Math.pow(x2 - pose.x(), 2) + Math.pow(y2 - pose.y(), 2);
         return (dist1Sq <= dist2Sq) ? poseFactory.of(x1, y1, 0) : poseFactory.of(x2, y2, 0);
-    }
-
-    private static Pose calc(Pose pose, Pose target) {
-        double dx = target.x() - pose.x();
-        double dy = target.y() - pose.y();
-
-        double desiredHeading = Math.atan2(dy, dx);
-
-        double epsilonX = pose.x() + 0.01 * Math.cos(desiredHeading);
-        double epsilonY = pose.y() + 0.01 * Math.sin(desiredHeading);
-
-        return poseFactory.of(epsilonX, epsilonY, desiredHeading + Math.PI);
     }
 }

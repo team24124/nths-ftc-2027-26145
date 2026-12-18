@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.hardware.subsystems;
 
 import com.acmerobotics.dashboard.config.Config;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -14,65 +15,58 @@ import org.firstinspires.ftc.teamcode.utility.interfaces.TelemetryObservable;
 
 @Config
 public class Shooter implements SubsystemBase, TelemetryObservable {
-    private final DcMotorEx shooterMotor;
-    private final DcMotorEx shooterMotor2;
-    private boolean reverse = false;
-    public static double speed = 1220;
-    public static double passiveSpeed = -200;
-    private boolean isReady = false;
-    private final VoltageSensor vs;
-    private final PIDF pid = new PIDF();
-    public static double p = 0.001;
-    public static double v = 0.00045;
+    public static String motorName1 = "shooter1";
+    public static String motorName2 = "shooter2";
+    public final DcMotorEx motor1, motor2;
+    public final VoltageSensor vs;
+    public final PIDF pidf = new PIDF();
+    public static double p = 0;
+    public static double v = 0;
+    public static double rpms = 1200;
+    public static boolean ready = false;
 
-    public Shooter(HardwareMap hw){
-        this.shooterMotor = hw.get(DcMotorEx.class, "shooter");
-        this.shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        this.shooterMotor2 = hw.get(DcMotorEx.class, "shooter2");
-        this.shooterMotor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        this.shooterMotor2.setDirection(DcMotorSimple.Direction.REVERSE);
-        this.vs = hw.get(VoltageSensor.class, "Control Hub");
-        pid.setPV(p, v);
+    public Shooter(HardwareMap h) {
+        motor1 = h.get(DcMotorEx.class, motorName1);
+        motor2 = h.get(DcMotorEx.class, motorName2);
+        motor2.setDirection(DcMotorSimple.Direction.REVERSE);
+        motor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        motor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+
+        vs = h.get(VoltageSensor.class, "Control Hub");
     }
 
-    public void run(boolean thing){
-        pid.setPV(p, v);
-        double power;
-        if(thing){
-            power = pid.calculate(this.shooterMotor.getVelocity(), this.speed, this.vs.getVoltage());
-            if (reverse) {power *= -1;}
-        }else{
-            power = 0;
+    public void runShooter(boolean r) {
+        pidf.setPV(p, v);
+        double p = 0;
+        double v = motor1.getVelocity();
+        if (r) {
+            p = calcP(v);
         }
 
-        this.shooterMotor.setPower(power);
-        this.shooterMotor2.setPower(power);
-        isReady = Math.abs(shooterMotor.getVelocity() - speed) <= 20;
+        motor1.setPower(p);
+        motor2.setPower(p);
+
+        ready = v <= rpms + 20 && v >= rpms - 20;
     }
 
-    public void reverse(boolean reverse) {
-        this.reverse = reverse;
+    private double calcP(double v) { // expandable to position dependant variable rpm
+        return pidf.calculate(v, rpms, vs.getVoltage());
     }
 
-    public void setPower(double p) {
-        this.shooterMotor.setPower(p);
-        this.shooterMotor2.setPower(p);
-    }
-
-    public void setPV(double p, double v) {
-        this.pid.setPV(p,v);
+    public void overrideShooterPower(double p) {
+        motor1.setPower(p);
+        motor2.setPower(p);
     }
 
     @Override
     public String getName() {
-        return "Flywheel";
+        return "Shooter";
     }
 
     @Override
-    public void updateTelemetry(Telemetry telemetry) {
-        telemetry.addData("Shooter RPM", this.shooterMotor.getVelocity());
-        telemetry.addData("Shooter is ready?", this.isReady);
-        telemetry.addLine();
+    public void updateTelemetry(Telemetry t) {
+        t.addData("RPMS", motor1.getVelocity());
+        t.addData("Target", rpms);
+        t.addData("Ready", ready);
     }
-
 }

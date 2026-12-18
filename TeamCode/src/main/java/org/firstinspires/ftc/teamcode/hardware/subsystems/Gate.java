@@ -10,40 +10,35 @@ import org.firstinspires.ftc.teamcode.utility.interfaces.TelemetryObservable;
 
 @Config
 public class Gate implements SubsystemBase, TelemetryObservable {
-    private final Servo gate;
-    private boolean gateOpen = false;
-    public static double pos = 0;
-    public static double open = 1;
-    public static double close = 0.7;
-    public Gate(HardwareMap HM){
-        this.gate = HM.get(Servo.class, "gate");
-        this.gate.setPosition(1);
+    public static double openPos = 1;
+    public static double closePos = 0.5;
+    public final Servo servo;
+    public static String servoName = "gate";
+    public Gate(HardwareMap h) {
+        servo = h.get(Servo.class, servoName);
+        servo.setPosition(closePos);
     }
-    public void toggleGate(boolean runGate) {
-        if (runGate) {
-            this.gate.setPosition(open);
-        } else {
-            this.gate.setPosition(close);
-        }
-        this.gateOpen = runGate;
-    }
-    public void setGate() {
-        this.gate.setPosition(this.pos);
+    public void toggleGate(boolean open) {
+        servo.setPosition(open ? openPos : closePos);
     }
 
-    public double getPos() {
-        return this.gate.getPosition();
+    public double getServoPos() {
+        return servo.getPosition();
+    }
+
+    public void overrideServoPos(double p) {
+        servo.setPosition(p);
     }
 
     @Override
     public String getName() {
-        return "gate";
+        return "Gate";
     }
 
     @Override
-    public void updateTelemetry(Telemetry telemetry) {
-        telemetry.addData("Gate position", this.gate.getPosition());
-        telemetry.addData("Gate state", this.gateOpen);
-        telemetry.addLine();
+    public void updateTelemetry(Telemetry t) {
+        double gp = servo.getPosition();
+        t.addData("Gate Position", gp);
+        t.addData("Gate State", (gp == openPos) ? "Open" : "Closed");
     }
 }
