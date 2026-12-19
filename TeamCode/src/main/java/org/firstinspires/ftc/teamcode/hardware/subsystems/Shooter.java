@@ -35,12 +35,12 @@ public class Shooter implements SubsystemBase, TelemetryObservable {
         vs = h.get(VoltageSensor.class, "Control Hub");
     }
 
-    public void runShooter(boolean r) {
+    public void runShooter(boolean r, Pose pose) {
         pidf.setPV(p, v);
         double p = 0;
         double v = motor1.getVelocity();
         if (r) {
-            p = calcP(v);
+            p = calcP(v, pose);
         }
 
         motor1.setPower(p);
@@ -49,7 +49,7 @@ public class Shooter implements SubsystemBase, TelemetryObservable {
         ready = v <= rpms + 20 && v >= rpms - 20;
     }
 
-    private double calcP(double v) { // expandable to position dependant variable rpm
+    private double calcP(double v, Pose pose) { // expandable to position dependant variable rpm
         return pidf.calculate(v, rpms, vs.getVoltage());
     }
 

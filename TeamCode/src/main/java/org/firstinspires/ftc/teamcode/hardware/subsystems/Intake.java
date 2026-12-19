@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import org.firstinspires.ftc.teamcode.utility.interfaces.SubsystemBase;
 import org.firstinspires.ftc.teamcode.utility.interfaces.TelemetryObservable;
 
@@ -15,6 +16,7 @@ import org.firstinspires.ftc.teamcode.utility.interfaces.TelemetryObservable;
 public class Intake implements SubsystemBase, TelemetryObservable {
     public static double intakePower = 1;
     public static String motorName = "intake";
+    public static double fullA = 0.5;
     public static boolean dir = true;
     public final DcMotorEx motor;
     public Intake(HardwareMap h) {
@@ -27,8 +29,8 @@ public class Intake implements SubsystemBase, TelemetryObservable {
         motor.setPower(run ? (reverse ? intakePower : -intakePower) : 0);
     }
 
-    public double getIntakePower() {
-        return motor.getPower();
+    public boolean getIntakeFull() {
+        return motor.getCurrent(CurrentUnit.AMPS) == fullA;
     }
 
     public void overrideIntakePower(double p) {

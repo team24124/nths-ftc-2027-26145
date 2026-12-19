@@ -23,8 +23,8 @@ public class FlowerIntake implements SubsystemBase, TelemetryObservable {
         servo.setPosition(toggle ? downPos : upPos);
     }
 
-    public double getServoPos() {
-        return servo.getPosition();
+    public boolean getServoState() {
+        return servo.getPosition() == downPos;
     }
 
     public void overrideServoPos(double p) {

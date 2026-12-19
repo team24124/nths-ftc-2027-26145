@@ -22,8 +22,8 @@ public class Gate implements SubsystemBase, TelemetryObservable {
         servo.setPosition(open ? openPos : closePos);
     }
 
-    public double getServoPos() {
-        return servo.getPosition();
+    public boolean getServoState() {
+        return servo.getPosition() == openPos;
     }
 
     public void overrideServoPos(double p) {

@@ -40,7 +40,7 @@ public class Tele1cRC extends OpMode {
         boolean bugs = false;
 
         robot.i.runIntake(g1.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER) >= 0.1, g1.getButton(GamepadKeys.Button.LEFT_BUMPER));
-        robot.s.runShooter(g1.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) >= 0.1);
+        robot.s.runShooter(g1.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER) >= 0.1, robot.db.follower.pose());
         robot.g.toggleGate(g1.isDown(GamepadKeys.Button.A));
         robot.fi.toggleFlowerIntaker(g1.isDown(GamepadKeys.Button.B));
 
