@@ -13,14 +13,14 @@ public class AutoAim {
     public static double maxS = 1;
 
     public static double red1X = 57.5;
-    public static double red1Y = 89;
+    public static double red1Y = 87;
     public static double red2X = 57.5;
-    public static double red2Y = 52;
+    public static double red2Y = 54;
 
     public static double blue1X = 84;
-    public static double blue1Y = 89;
+    public static double blue1Y = 87;
     public static double blue2X = 84;
-    public static double blue2Y = 52;
+    public static double blue2Y = 54;
 
     private static final PoseFactory poseFactory = PoseFactory.radians();
     private static final Controller pid = Controller.proportional(3.9793117803421554);

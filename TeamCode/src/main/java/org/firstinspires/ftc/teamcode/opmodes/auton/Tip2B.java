@@ -40,16 +40,16 @@ public class Tip2B extends OpMode {
     private final Pose point5 = poseFactory.of(24.8608, 45.9384, 180);
     private final Pose point6 = poseFactory.of(25.3521, 118.8502, 90);
     private final Pose point7 = poseFactory.of(54, 118.7028, 90);
-    private final Pose point8 = poseFactory.of(54, 129.5, 90);
+    private final Pose point8 = poseFactory.of(54, 126.5, 90);
     private final Pose point9 = poseFactory.of(54, 118.8502, 90);
     private final Pose point10 = poseFactory.of(44, 118.5063, 90);
     private final Pose point11 = poseFactory.of(44, 126, 90);
     private final Pose flowerpick2 = poseFactory.of(44, 125.75, 90);
     private final Pose point12 = poseFactory.of(46.9701, 117.8675, 90);
     private final Pose point13 = poseFactory.of(54, 118.0641, 90);
-    private final Pose point14 = poseFactory.of(54, 129.5, 90);
+    private final Pose point14 = poseFactory.of(54, 126.5, 90);
     private final Pose point15 = poseFactory.of(54, 115.2144, 90);
-    private final Pose point16 = poseFactory.of(11.413, 120.1276, 90);
+    private final Pose point16 = poseFactory.of(11.413, 118.1276, 90);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -124,7 +124,7 @@ public class Tip2B extends OpMode {
     public void init() {
         Scheduler.reset();
         pose = start;
-        team = false;
+        team = true;
         robot = new Robot(hardwareMap, telemetry);
         robot.pd.follower.update();
     }

@@ -21,6 +21,7 @@ import org.firstinspires.ftc.teamcode.hardware.Robot;
 import org.firstinspires.ftc.teamcode.ivyCommands.OpenFlowerIntaker;
 import org.firstinspires.ftc.teamcode.ivyCommands.RunIntake;
 import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutine;
+import org.firstinspires.ftc.teamcode.ivyCommands.ShooterRoutineRapid;
 
 @Autonomous(name = "Delay 2 Flower B", group = "!")
 public class AlternateSideTipB extends OpMode {
@@ -43,7 +44,7 @@ public class AlternateSideTipB extends OpMode {
     public Command autoRoutine() {
         return sequential(
                 waitMs(ConstantsAuto.delayTime),
-                ShooterRoutine.create(robot),
+                ShooterRoutineRapid.create(robot),
 
                 follow(robot.pd.follower, path1()),
                 follow(robot.pd.follower, path2()),
@@ -59,7 +60,7 @@ public class AlternateSideTipB extends OpMode {
                 ),
                 follow(robot.pd.follower, path5()),
                 follow(robot.pd.follower, path6()),
-                ShooterRoutine.create(robot),
+                ShooterRoutineRapid.create(robot),
                 follow(robot.pd.follower, path7()),
                 follow(robot.pd.follower, path8())
         );
