@@ -17,6 +17,7 @@ public class Intake implements SubsystemBase, TelemetryObservable {
     public static double intakePower = 1;
     public static String motorName = "intake";
     public static double fullA = 0.5;
+    public static double emptyA = 0;
     public static boolean dir = true;
     public final DcMotorEx motor;
     public Intake(HardwareMap h) {
@@ -33,6 +34,10 @@ public class Intake implements SubsystemBase, TelemetryObservable {
         return motor.getCurrent(CurrentUnit.AMPS) == fullA;
     }
 
+    public boolean getIntakeEmpty() {
+        return motor.getCurrent(CurrentUnit.AMPS) == emptyA;
+    }
+
     public void overrideIntakePower(double p) {
         motor.setPower(p);
     }
@@ -47,5 +52,6 @@ public class Intake implements SubsystemBase, TelemetryObservable {
         double p = motor.getPower();
         t.addData("Intake Power", p);
         t.addData("Intake Direction", (p == -intakePower) ? "Reverse" : "Normal");
+        t.addData("Intake Current", motor.getCurrent(CurrentUnit.AMPS));
     }
 }

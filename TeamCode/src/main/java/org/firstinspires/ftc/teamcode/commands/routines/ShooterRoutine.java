@@ -22,7 +22,7 @@ public class ShooterRoutine {
         return deadline(
                 sequential(
                         OpenGate.create(r.g),
-                        waitMs(ms),
+                        waitMs(ms), // CheckEmptyIntake.create(r.i),
                         CloseGate.create(r.g)
                 ),
                 RunIntake.create(r.i),
