@@ -36,6 +36,12 @@ public class AutoAim {
         return poseFactory.of(pose.x(), pose.y(), desiredHeading);
     }
 
+    public static double getDistance(boolean team, Pose pose) {
+        Pose target = team ? getClosestTarget(blue1X, blue1Y, blue2X, blue2Y, pose)
+                : getClosestTarget(red1X, red1Y, red2X, red2Y, pose);
+        return Math.hypot(target.x() - pose.x(), target.y() - pose.y());
+    }
+
     private static Pose getClosestTarget(double x1, double y1, double x2, double y2, Pose pose) {
         double dist1Sq = Math.pow(x1 - pose.x(), 2) + Math.pow(y1 - pose.y(), 2);
         double dist2Sq = Math.pow(x2 - pose.x(), 2) + Math.pow(y2 - pose.y(), 2);

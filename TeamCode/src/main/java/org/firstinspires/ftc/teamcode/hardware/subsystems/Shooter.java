@@ -9,20 +9,27 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.pathfinder.POIs;
+import org.firstinspires.ftc.teamcode.utility.AutoAim;
 import org.firstinspires.ftc.teamcode.utility.PIDF;
+import org.firstinspires.ftc.teamcode.utility.PoseStorage;
+import org.firstinspires.ftc.teamcode.utility.ShooterTable;
 import org.firstinspires.ftc.teamcode.utility.interfaces.SubsystemBase;
 import org.firstinspires.ftc.teamcode.utility.interfaces.TelemetryObservable;
 
+import java.util.Map;
+
 @Config
 public class Shooter implements SubsystemBase, TelemetryObservable {
-    public static String motorName1 = "shooter1";
+    public static String motorName1 = "shooter";
     public static String motorName2 = "shooter2";
     public final DcMotorEx motor1, motor2;
     public final VoltageSensor vs;
     public final PIDF pidf = new PIDF();
-    public static double p = 0;
-    public static double v = 0;
+    public static double p = 0.001;
+    public static double v = 0.00045;
     public static double rpms = 1200;
+    public final ShooterTable rpmTable = new ShooterTable();
     public static boolean ready = false;
 
     public Shooter(HardwareMap h) {
@@ -49,8 +56,10 @@ public class Shooter implements SubsystemBase, TelemetryObservable {
         ready = v <= rpms + 20 && v >= rpms - 20;
     }
 
-    private double calcP(double v, Pose pose) { // expandable to position dependant variable rpm
-        return pidf.calculate(v, rpms, vs.getVoltage());
+    private double calcP(double v, Pose pose) {
+        //double dist = AutoAim.getDistance(PoseStorage.team, pose);
+        double rpm = rpms; //double rpm = rpmTable.getTargetRPM(dist);
+        return pidf.calculate(v, rpm, vs.getVoltage());
     }
 
     public void overrideShooterPower(double p) {
@@ -65,8 +74,10 @@ public class Shooter implements SubsystemBase, TelemetryObservable {
 
     @Override
     public void updateTelemetry(Telemetry t) {
+        t.addData("Power", motor1.getPower());
         t.addData("RPMS", motor1.getVelocity());
         t.addData("Target", rpms);
         t.addData("Ready", ready);
+        t.addData("Distance", AutoAim.getDistance(PoseStorage.team, PoseStorage.pose));
     }
 }

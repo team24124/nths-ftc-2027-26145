@@ -21,7 +21,7 @@ public class POIs {
     public static double[] hiveStandClose = {0, 0, 0};
     public static double[] hiveStandFar = {0, 0, 0};
 
-    public Map<String, Pose> getRed() {
+    public static Map<String, Pose> getRed() {
         PoseFactory pf = PoseFactory.degrees();
         Map<String, Pose> poseMap = new HashMap<>();
 
@@ -40,7 +40,7 @@ public class POIs {
         return poseMap;
     }
 
-    public Map<String, Pose> getBlue() {
+    public static Map<String, Pose> getBlue() {
         PoseFactory pf = PoseFactory.degrees().mirrorX(70.75).mirrorY(70.75);
         Map<String, Pose> poseMap = new HashMap<>();
 

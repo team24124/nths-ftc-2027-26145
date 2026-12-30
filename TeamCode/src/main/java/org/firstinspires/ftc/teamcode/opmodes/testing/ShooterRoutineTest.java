@@ -19,7 +19,7 @@ public class ShooterRoutineTest extends OpMode {
         r = new Robot(hardwareMap, telemetry);
         r.db.follower.setPose(r.db.pf.of(TestingConstants.shootingPose[0], TestingConstants.shootingPose[1], TestingConstants.shootingPose[2]));
         Scheduler.reset();
-        schedule(ShooterRoutine.create(r));
+        schedule(ShooterRoutine.create(r, true));
     }
 
     @Override

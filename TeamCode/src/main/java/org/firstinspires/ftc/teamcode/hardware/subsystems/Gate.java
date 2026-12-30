@@ -10,8 +10,8 @@ import org.firstinspires.ftc.teamcode.utility.interfaces.TelemetryObservable;
 
 @Config
 public class Gate implements SubsystemBase, TelemetryObservable {
-    public static double openPos = 1;
-    public static double closePos = 0.5;
+    public static double openPos = 0.3;
+    public static double closePos = 0;
     public final Servo servo;
     public static String servoName = "gate";
     public Gate(HardwareMap h) {

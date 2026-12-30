@@ -2,11 +2,12 @@ package org.firstinspires.ftc.teamcode.opmodes.testing;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.hardware.Robot;
 import org.firstinspires.ftc.teamcode.utility.TestingConstants;
 
-@Autonomous(name = "Shooter Test", group = "tuners")
+@TeleOp(name = "Shooter Test", group = "tuners")
 public class ShooterTest extends OpMode {
     private Robot r;
 
