@@ -46,20 +46,16 @@ public class Shooter implements SubsystemBase, TelemetryObservable {
         pidf.setPV(p, v);
         double p = 0;
         double v = motor1.getVelocity();
+        //double dist = AutoAim.getDistance(PoseStorage.team, pose);
+        double rpm = rpms; //double rpm = rpmTable.getTargetRPM(dist);
         if (r) {
-            p = calcP(v, pose);
+            p = pidf.calculate(v, rpm, vs.getVoltage());;
         }
 
         motor1.setPower(p);
         motor2.setPower(p);
 
         ready = v <= rpms + 20 && v >= rpms - 20;
-    }
-
-    private double calcP(double v, Pose pose) {
-        //double dist = AutoAim.getDistance(PoseStorage.team, pose);
-        double rpm = rpms; //double rpm = rpmTable.getTargetRPM(dist);
-        return pidf.calculate(v, rpm, vs.getVoltage());
     }
 
     public void overrideShooterPower(double p) {
