@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.pathfinder;
 
-@com.acmerobotics.dashboard.config.Config
+//@com.acmerobotics.dashboard.config.Config
 public class Config {
     public static double robotWidthIn = 17;
     public static double robotLengthIn = 18;
