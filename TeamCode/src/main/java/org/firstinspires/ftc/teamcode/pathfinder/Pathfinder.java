@@ -7,6 +7,7 @@ import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.pedropathing.paths.interpolator.Interpolator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,7 +51,9 @@ public class Pathfinder {
                     Paths.line(
                             pf.of(p[0] * FieldGrid.CELL_SIZE, p[1] * FieldGrid.CELL_SIZE, prevHeading),
                             pf.of(nextPoint[0] * FieldGrid.CELL_SIZE, nextPoint[1] * FieldGrid.CELL_SIZE, nextHeading)
-                    ).tangent()
+                    ).heading(Interpolator.piecewise()
+                            .until(0.25, Interpolator.linear(prevHeading, nextHeading))
+                            .until(1, Interpolator.constant(nextHeading)))
             );
             prevHeading = nextHeading;
         }
@@ -62,7 +65,9 @@ public class Pathfinder {
                 Paths.line(
                         pf.of(p[0] * FieldGrid.CELL_SIZE, p[1] * FieldGrid.CELL_SIZE, prevHeading),
                         pf.of(last[0] * FieldGrid.CELL_SIZE, last[1] * FieldGrid.CELL_SIZE, end.heading())
-                ).constant(end)
+                ).heading(Interpolator.piecewise()
+                        .until(0.25, Interpolator.linear(prevHeading, end.heading()))
+                        .until(1, Interpolator.constant(end.heading())))
         );
 
         return Paths.path(segments.toArray(new Path[0]));

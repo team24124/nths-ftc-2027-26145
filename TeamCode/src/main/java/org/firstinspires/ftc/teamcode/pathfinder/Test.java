@@ -14,7 +14,7 @@ public class Test {
     public static double[] flowerPerpClose = {43, 137, 0};
     public static double[] flowerPerpFar = {50, 144, 0};
     // Pick a test start and goal in inches (e.g., around the hive stand)
-    static double startXIn = 59, startYIn = 9;
+    static double startXIn = 25, startYIn = 58;
     static double goalXIn  = 60, goalYIn  = 134.5;
 
     public static void main(String[] args) {
@@ -24,6 +24,7 @@ public class Test {
         grid.addObstacle(hiveStandClose[0],  hiveStandClose[1],  hiveStandFar[0],  hiveStandFar[1]);
         grid.addObstacle(flowerParClose[0],  flowerParClose[1],  flowerParFar[0],  flowerParFar[1], margin);
         grid.addObstacle(flowerPerpClose[0], flowerPerpClose[1], flowerPerpFar[0], flowerPerpFar[1], margin);
+        grid.addObstacle(18, 85, 18+18, 85-18, margin);
 
         ThetaStarPlanner planner = new ThetaStarPlanner(grid);
 
@@ -36,6 +37,7 @@ public class Test {
 
         if (path.isEmpty()) {
             System.out.println("No path found! (Check if start/goal landed inside an obstacle margin.)");
+            printFieldMap(grid, path, sx, sy, gx, gy);
             return;
         }
 
