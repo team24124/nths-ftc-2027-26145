@@ -28,13 +28,13 @@ public class PathfinderTest extends OpMode {
         Scheduler.reset();
         schedule(
                 sequential(
-                        follow( // get around 1" grid limitations (cant make no-go zone slightly smaller than robot)
-                                r.db.follower,
-                                Paths.line(PoseStorage.pose, r.db.pf.of(59, 10, 90)).constant(PoseStorage.pose)
-                        ),
+//                        follow( // get around 1" grid limitations (cant make no-go zone slightly smaller than robot)
+//                                r.db.follower,
+//                                Paths.line(PoseStorage.pose, r.db.pf.of(59, 10, 90)).constant(PoseStorage.pose)
+//                        ),
                         follow(
                                 r.db.follower,
-                                pF.find(r.db.pf.of(59, 10, 90), r.db.pf.of(59, 134, 270), PoseStorage.team)
+                                pF.find(PoseStorage.pose, r.db.pf.of(59, 134.5, 270), PoseStorage.team)
                         )
                 ));
     }
@@ -43,6 +43,7 @@ public class PathfinderTest extends OpMode {
     public void loop() {
         Scheduler.execute();
         r.tc.update();
+        PoseStorage.pose = r.db.follower.pose();
     }
 
     @Override

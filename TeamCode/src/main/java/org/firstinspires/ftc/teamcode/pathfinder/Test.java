@@ -2,14 +2,20 @@ package org.firstinspires.ftc.teamcode.pathfinder;
 
 import static org.firstinspires.ftc.teamcode.pathfinder.Config.robotLengthIn;
 import static org.firstinspires.ftc.teamcode.pathfinder.Config.robotWidthIn;
-import static org.firstinspires.ftc.teamcode.pathfinder.POIs.*;
 
 import java.util.List;
 
 public class Test {
+    // obstacles
+    public static double[] hiveStandClose = {45, 50, 0};
+    public static double[] hiveStandFar = {48, 91, 0};
+    public static double[] flowerParClose = {0, 43, 0};
+    public static double[] flowerParFar = {4, 50, 0};
+    public static double[] flowerPerpClose = {43, 137, 0};
+    public static double[] flowerPerpFar = {50, 144, 0};
     // Pick a test start and goal in inches (e.g., around the hive stand)
-    static double startXIn = 59, startYIn = 10;
-    static double goalXIn  = 60, goalYIn  = 134;
+    static double startXIn = 59, startYIn = 9;
+    static double goalXIn  = 60, goalYIn  = 134.5;
 
     public static void main(String[] args) {
         FieldGrid grid = new FieldGrid();

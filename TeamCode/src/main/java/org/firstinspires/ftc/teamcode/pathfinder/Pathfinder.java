@@ -15,7 +15,7 @@ public class Pathfinder {
     private final FieldGrid fg = new FieldGrid();
     private final ThetaStarPlanner tstar;
     public Pathfinder() {
-        double margin = Math.max(robotLengthIn, robotWidthIn) / 2;
+        double margin = (Math.max(robotLengthIn, robotWidthIn) / 2) + wallBuffer;
         fg.addObstacle(hiveStandClose[0],  hiveStandClose[1],  hiveStandFar[0],  hiveStandFar[1]);
         fg.addObstacle(flowerParClose[0],  flowerParClose[1],  flowerParFar[0],  flowerParFar[1], margin);
         fg.addObstacle(flowerPerpClose[0], flowerPerpClose[1], flowerPerpFar[0], flowerPerpFar[1], margin);
@@ -50,7 +50,7 @@ public class Pathfinder {
                     Paths.line(
                             pf.of(p[0] * FieldGrid.CELL_SIZE, p[1] * FieldGrid.CELL_SIZE, prevHeading),
                             pf.of(nextPoint[0] * FieldGrid.CELL_SIZE, nextPoint[1] * FieldGrid.CELL_SIZE, nextHeading)
-                    ).facingPoint(pf.of(nextPoint[0] * FieldGrid.CELL_SIZE, nextPoint[1] * FieldGrid.CELL_SIZE, 0))
+                    ).tangent()
             );
             prevHeading = nextHeading;
         }
@@ -62,7 +62,7 @@ public class Pathfinder {
                 Paths.line(
                         pf.of(p[0] * FieldGrid.CELL_SIZE, p[1] * FieldGrid.CELL_SIZE, prevHeading),
                         pf.of(last[0] * FieldGrid.CELL_SIZE, last[1] * FieldGrid.CELL_SIZE, end.heading())
-                ).facingPoint(pf.of(last[0] * FieldGrid.CELL_SIZE, last[1] * FieldGrid.CELL_SIZE, 0))
+                ).constant(end)
         );
 
         return Paths.path(segments.toArray(new Path[0]));
