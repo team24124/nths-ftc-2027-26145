@@ -66,6 +66,9 @@ public class Constants {
                 c.maxAchievableStrafeVelocity.set(44.82241093376241);
                 c.naturalForwardDeceleration.set(40.50566577820857);
                 c.naturalStrafeDeceleration.set(71.07234349686019);
+
+                //custom
+                c.headingDriveRatio.set(0.3);
             }
     );
 

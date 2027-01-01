@@ -28,7 +28,7 @@ public class Drivebase implements SubsystemBase, TelemetryObservable {
             x = -x;
         }
         DrivePowers powers = ManualDrive.fieldCentric(
-                y, x, -rx,
+                y, x, -rx*0.7,
                 follower.pose().heading()
         );
         ManualDrive.driveOrHold(follower, powers);
@@ -36,7 +36,7 @@ public class Drivebase implements SubsystemBase, TelemetryObservable {
     }
 
     public void driveRC(double x, double y, double rx) {
-        ManualDrive.driveOrHold(follower, y, -x, -rx);
+        ManualDrive.driveOrHold(follower, y, -x, -rx*0.7);
         follower.update();
     }
 
